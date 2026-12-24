@@ -1,171 +1,62 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MAISON — Robes · Vestes · Ensembles</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=JetBrains+Mono:wght@400&family=Saira+Condensed:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505"><meta name="description" content="LUXÉRA — sélection féminine de robes, vestes et ensembles importés d'Italie.">
+  <title>LUXÉRA — Italian Selection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Mono:wght@300;400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <!-- TOP NAV -->
-  <header class="top-nav" id="topNav">
-    <button class="nav-link" id="menuBtn" aria-label="Menu">MENU</button>
-    <a href="#" class="wordmark">MAISON</a>
-    <button class="nav-link" id="cartBtn" aria-label="Panier">PANIER <span class="cart-count" id="cartCount">0</span></button>
+  <div class="intro" aria-hidden="true"><span>LUXÉRA</span><i></i></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div class="announcement"><span class="italy-flag" aria-label="Drapeau italien"><i></i><i></i><i></i></span> SÉLECTION ITALIENNE <b>·</b> ÉLÉGANCE SANS EFFORT <span class="announcement-right">COLLECTION 2026</span></div>
+  <header class="header" id="top">
+    <button class="menu-toggle" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    <nav class="nav nav-left"><a href="#collection">COLLECTION</a><a href="#maison">LA MAISON</a></nav>
+    <a class="logo" href="#top" aria-label="Luxéra accueil">LUXÉRA<span>ITALIAN SELECTION</span></a>
+    <nav class="nav nav-right"><a href="#selection">NOS PIÈCES</a><a href="#contact">CONTACT</a></nav>
+    <a class="bag" href="#collection" aria-label="Voir la collection">BOUTIQUE <span>↗</span></a>
   </header>
 
-  <!-- MOBILE MENU OVERLAY -->
-  <div class="menu-overlay" id="menuOverlay">
-    <nav class="menu-nav">
-      <a href="#robes" class="menu-item">ROBES</a>
-      <a href="#vestes" class="menu-item">VESTES</a>
-      <a href="#ensembles" class="menu-item">ENSEMBLES</a>
-      <a href="#maison" class="menu-item">LA MAISON</a>
-      <a href="#contact" class="menu-item">CONTACT</a>
-    </nav>
-  </div>
+  <main>
+    <section class="hero" id="collection">
+      <div class="hero-image"></div><div class="hero-shade"></div>
+      <div class="hero-copy"><p class="eyebrow reveal">L'ART DE S'HABILLER · DEPUIS L'ITALIE</p><h1 class="reveal">UNE ALLURE.<br><em>UNE SIGNATURE.</em></h1><p class="hero-sub reveal">Des pièces choisies avec soin, pensées pour accompagner chaque instant.</p><a class="outline-button reveal" href="#selection">DÉCOUVRIR LA COLLECTION <span>↗</span></a></div>
+      <div class="hero-index"><span>01</span><span class="index-line"></span><span>03</span></div>
+      <div class="hero-note">ITALIAN ELEGANCE — ALGERIA</div>
+    </section>
 
-  <!-- HERO -->
-  <section class="hero-photo-band" id="hero">
-    <div class="hero-photo" style="background-image:url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=2000&auto=format&fit=crop')"></div>
-    <div class="hero-content">
-      <p class="caption-uppercase reveal">COLLECTION AUTOMNE — HIVER 2025</p>
-      <h1 class="display-xl reveal">L'ÉLÉGANCE<br>INTEMPORELLE</h1>
-      <p class="body-md hero-sub reveal">Robes, vestes et ensembles conçus pour la femme qui ne suit aucune tendance.</p>
-      <a href="#robes" class="button-primary reveal">DÉCOUVRIR LA COLLECTION</a>
+    <div class="fashion-marquee" aria-label="Collection LUXÉRA">
+      <div class="marquee-track"><span>ROBES D'EXCEPTION</span><i>✳</i><span>VESTES ITALIENNES</span><i>✳</i><span>ENSEMBLES CHICS</span><i>✳</i><span>IMPORTÉ D'ITALIE</span><i>✳</i><span>ROBES D'EXCEPTION</span><i>✳</i><span>VESTES ITALIENNES</span><i>✳</i><span>ENSEMBLES CHICS</span><i>✳</i><span>IMPORTÉ D'ITALIE</span><i>✳</i></div>
     </div>
-  </section>
 
-  <!-- SECTION ROBES -->
-  <section class="section" id="robes">
-    <div class="section-head reveal">
-      <p class="caption-uppercase">01 — ROBES</p>
-      <h2 class="display-lg">ROBES</h2>
-    </div>
-    <div class="grid-3">
-      <article class="model-photo-card reveal">
-        <div class="card-photo" style="background-image:url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=1200&auto=format&fit=crop')"></div>
-        <h3 class="display-sm">ROBE SOIE NOIRE</h3>
-        <p class="caption-uppercase">SOIE · COUPE DROITE · 890 €</p>
-        <a href="#" class="text-link">DÉCOUVRIR</a>
-      </article>
-      <article class="model-photo-card reveal">
-        <div class="card-photo" style="background-image:url('https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&w=1200&auto=format&fit=crop')"></div>
-        <h3 class="display-sm">ROBE SATIN LONGUE</h3>
-        <p class="caption-uppercase">SATIN · FENDU LATÉRAL · 1 290 €</p>
-        <a href="#" class="text-link">DÉCOUVRIR</a>
-      </article>
-      <article class="model-photo-card reveal">
-        <div class="card-photo" style="background-image:url('https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=1200&auto=format&fit=crop')"></div>
-        <h3 class="display-sm">ROBE COLUMBIA</h3>
-        <p class="caption-uppercase">CRÊPE · ÉPAULES NUES · 750 €</p>
-        <a href="#" class="text-link">DÉCOUVRIR</a>
-      </article>
-    </div>
-  </section>
+    <section class="intro-section" id="maison"><p class="eyebrow reveal">LUXÉRA · L'ESSENTIEL DU STYLE</p><h2 class="reveal">Le charme des belles pièces.<br><em>La liberté de les porter.</em></h2><p class="intro-text reveal">Une sélection féminine inspirée du savoir-faire italien. Des silhouettes élégantes, des matières choisies et des détails qui font toute la différence.</p><div class="italy-stamp reveal"><span class="italy-flag large"><i></i><i></i><i></i></span><span>IMPORTÉ<br>D'ITALIE</span></div></section>
 
-  <!-- SECTION VESTES -->
-  <section class="section" id="vestes">
-    <div class="section-head reveal">
-      <p class="caption-uppercase">02 — VESTES</p>
-      <h2 class="display-lg">VESTES</h2>
-    </div>
-    <div class="grid-3">
-      <article class="model-photo-card reveal">
-        <div class="card-photo" style="background-image:url('https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=1200&auto=format&fit=crop')"></div>
-        <h3 class="display-sm">VESTE LÉGÈRE EN LAINE</h3>
-        <p class="caption-uppercase">LAINE VIERGE · COUPE TAILORISÉE · 690 €</p>
-        <a href="#" class="text-link">DÉCOUVRIR</a>
-      </article>
-      <article class="model-photo-card reveal">
-        <div class="card-photo" style="background-image:url('https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=1200&auto=format&fit=crop')"></div>
-        <h3 class="display-sm">VESTE CUIR NOIR</h3>
-        <p class="caption-uppercase">CUIR NAPPA · FERMETURE CROISÉE · 1 450 €</p>
-        <a href="#" class="text-link">DÉCOUVRIR</a>
-      </article>
-      <article class="model-photo-card reveal">
-        <div class="card-photo" style="background-image:url('https://images.unsplash.com/photo-1544022613-e87ca75a784a?q=80&w=1200&auto=format&fit=crop')"></div>
-        <h3 class="display-sm">VESTE LONGUE CACHEMIRE</h3>
-        <p class="caption-uppercase">CACHEMIRE · ÉPAULES OVERSIZE · 980 €</p>
-        <a href="#" class="text-link">DÉCOUVRIR</a>
-      </article>
-    </div>
-  </section>
-
-  <!-- SECTION ENSEMBLES -->
-  <section class="section" id="ensembles">
-    <div class="section-head reveal">
-      <p class="caption-uppercase">03 — ENSEMBLES</p>
-      <h2 class="display-lg">ENSEMBLES</h2>
-    </div>
-    <div class="grid-3">
-      <article class="model-photo-card reveal">
-        <div class="card-photo" style="background-image:url('https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1200&auto=format&fit=crop')"></div>
-        <h3 class="display-sm">ENSEMBLE TAILLEUR</h3>
-        <p class="caption-uppercase">LAINE FROIDE · VESTE + PANTALON · 1 190 €</p>
-        <a href="#" class="text-link">DÉCOUVRIR</a>
-      </article>
-      <article class="model-photo-card reveal">
-        <div class="card-photo" style="background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop')"></div>
-        <h3 class="display-sm">ENSEMBLE SOIE</h3>
-        <p class="caption-uppercase">SOIE · CHEMISE + JUPE · 860 €</p>
-        <a href="#" class="text-link">DÉCOUVRIR</a>
-      </article>
-      <article class="model-photo-card reveal">
-        <div class="card-photo" style="background-image:url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200&auto=format&fit=crop')"></div>
-        <h3 class="display-sm">ENSEMBLE MAILLE</h3>
-        <p class="caption-uppercase">LAINE MÉRINOS · PULL + PANTALON · 720 €</p>
-        <a href="#" class="text-link">DÉCOUVRIR</a>
-      </article>
-    </div>
-  </section>
-
-  <!-- CTA BAND PHOTO -->
-  <section class="cta-band-photo" id="maison">
-    <div class="cta-photo" style="background-image:url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2000&auto=format&fit=crop')"></div>
-    <div class="cta-content">
-      <p class="caption-uppercase reveal">LA MAISON</p>
-      <h2 class="display-md reveal">CONÇU POUR DURER</h2>
-      <a href="#contact" class="button-primary reveal">NOUS ÉCRIRE</a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer" id="contact">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <p class="caption-uppercase footer-title">MAISON</p>
-        <a href="#" class="footer-link">Notre histoire</a>
-        <a href="#" class="footer-link">Savoir-faire</a>
-        <a href="#" class="footer-link">Carrières</a>
+    <section class="collection-section" id="selection">
+      <div class="section-heading"><div><p class="eyebrow reveal">LA GARDE-ROBE LUXÉRA</p><h2 class="reveal">LA COLLECTION</h2></div><p class="section-side reveal">DES PIÈCES À AIMER,<br>SAISON APRÈS SAISON.</p></div>
+      <div class="filters" role="group" aria-label="Filtrer les produits"><button class="filter active" data-filter="all">TOUT VOIR <sup>06</sup></button><button class="filter" data-filter="robes">ROBES</button><button class="filter" data-filter="vestes">VESTES</button><button class="filter" data-filter="ensembles">ENSEMBLES</button></div>
+      <div class="product-grid">
+        <article class="product reveal" data-category="robes"><a class="product-photo" href="#contact"><img src="1.png" alt="Robe élégante sur mannequin" loading="lazy"><span class="product-number">01 / ROBES</span><span class="product-quick">DÉCOUVRIR ↗</span></a><div class="product-info"><div><h3>La robe signature</h3><p>ÉLÉGANCE AU QUOTIDIEN</p></div><span class="product-price">SUR DEMANDE</span></div><div class="thumbs" data-id="1"></div><div class="buy"><select aria-label="Taille"><option value="">TAILLE</option><option>S</option><option>M</option><option>L</option><option>XL</option></select><button type="button" class="add">AJOUTER AU PANIER</button></div></article>
+        <article class="product reveal" data-category="vestes"><a class="product-photo" href="#contact"><img src="2.png" alt="Veste féminine élégante" loading="lazy"><span class="product-number">02 / VESTES</span><span class="product-quick">DÉCOUVRIR ↗</span></a><div class="product-info"><div><h3>La veste italienne</h3><p>COUPE & CARACTÈRE</p></div><span class="product-price">SUR DEMANDE</span></div><div class="thumbs" data-id="2"></div><div class="buy"><select aria-label="Taille"><option value="">TAILLE</option><option>S</option><option>M</option><option>L</option><option>XL</option></select><button type="button" class="add">AJOUTER AU PANIER</button></div></article>
+        <article class="product reveal" data-category="ensembles"><a class="product-photo" href="#contact"><img src="3.png" alt="Ensemble féminin coordonné" loading="lazy"><span class="product-number">03 / ENSEMBLES</span><span class="product-quick">DÉCOUVRIR ↗</span></a><div class="product-info"><div><h3>L'ensemble essentiel</h3><p>HARMONIE PARFAITE</p></div><span class="product-price">SUR DEMANDE</span></div><div class="thumbs" data-id="3"></div><div class="buy"><select aria-label="Taille"><option value="">TAILLE</option><option>S</option><option>M</option><option>L</option><option>XL</option></select><button type="button" class="add">AJOUTER AU PANIER</button></div></article>
+        <article class="product reveal" data-category="robes"><a class="product-photo" href="#contact"><img src="4.png" alt="Robe de soirée féminine" loading="lazy"><span class="product-number">04 / ROBES</span><span class="product-quick">DÉCOUVRIR ↗</span></a><div class="product-info"><div><h3>La robe du soir</h3><p>UNE PRÉSENCE NATURELLE</p></div><span class="product-price">SUR DEMANDE</span></div><div class="thumbs" data-id="4"></div><div class="buy"><select aria-label="Taille"><option value="">TAILLE</option><option>S</option><option>M</option><option>L</option><option>XL</option></select><button type="button" class="add">AJOUTER AU PANIER</button></div></article>
+        <article class="product reveal" data-category="vestes"><a class="product-photo" href="#contact"><img src="5.png" alt="Veste de coupe moderne" loading="lazy"><span class="product-number">05 / VESTES</span><span class="product-quick">DÉCOUVRIR ↗</span></a><div class="product-info"><div><h3>La coupe moderne</h3><p>LE DÉTAIL QUI CHANGE TOUT</p></div><span class="product-price">SUR DEMANDE</span></div><div class="thumbs" data-id="5"></div><div class="buy"><select aria-label="Taille"><option value="">TAILLE</option><option>S</option><option>M</option><option>L</option><option>XL</option></select><button type="button" class="add">AJOUTER AU PANIER</button></div></article>
+        <article class="product reveal" data-category="ensembles"><a class="product-photo" href="#contact"><img src="6.png" alt="Ensemble chic féminin" loading="lazy"><span class="product-number">06 / ENSEMBLES</span><span class="product-quick">DÉCOUVRIR ↗</span></a><div class="product-info"><div><h3>L'ensemble contemporain</h3><p>CHIC, TOUT SIMPLEMENT</p></div><span class="product-price">SUR DEMANDE</span></div><div class="thumbs" data-id="6"></div><div class="buy"><select aria-label="Taille"><option value="">TAILLE</option><option>S</option><option>M</option><option>L</option><option>XL</option></select><button type="button" class="add">AJOUTER AU PANIER</button></div></article>
       </div>
-      <div class="footer-col">
-        <p class="caption-uppercase footer-title">COLLECTIONS</p>
-        <a href="#robes" class="footer-link">Robes</a>
-        <a href="#vestes" class="footer-link">Vestes</a>
-        <a href="#ensembles" class="footer-link">Ensembles</a>
-      </div>
-      <div class="footer-col">
-        <p class="caption-uppercase footer-title">SERVICE</p>
-        <a href="#" class="footer-link">Livraison</a>
-        <a href="#" class="footer-link">Retours</a>
-        <a href="#" class="footer-link">Guide des tailles</a>
-      </div>
-      <div class="footer-col">
-        <p class="caption-uppercase footer-title">CONTACT</p>
-        <a href="mailto:bonjour@maison.com" class="footer-link">bonjour@maison.com</a>
-        <a href="#" class="footer-link">Instagram</a>
-        <a href="#" class="footer-link">Pinterest</a>
-      </div>
-    </div>
-    <p class="footer-copy">© 2025 MAISON — Tous droits réservés.</p>
-    <p class="wordmark footer-wordmark">MAISON</p>
-  </footer>
+      <p class="catalog-note">COLLECTION EN ÉVOLUTION — SUIVEZ NOS NOUVEAUTÉS SUR INSTAGRAM.</p>
+    </section>
 
+    <section class="editorial"><div class="editorial-photo"></div><div class="editorial-copy"><p class="eyebrow reveal">UN ESPRIT, UNE ORIGINE</p><h2 class="reveal">L'ITALIE<br><em>EN INSPIRATION.</em></h2><p class="reveal">Des lignes raffinées, une féminité libre et ce petit supplément d'âme qui rend une tenue inoubliable.</p><div class="origin reveal"><span class="italy-flag"><i></i><i></i><i></i></span><span>UNE SÉLECTION IMPORTÉE D'ITALIE</span></div></div></section>
+
+    <section class="contact" id="contact"><p class="eyebrow reveal">VOTRE PROCHAINE PIÈCE PRÉFÉRÉE</p><h2 class="reveal">TROUVEZ<br><em>VOTRE SIGNATURE.</em></h2><p class="reveal">Une question sur une pièce, sa disponibilité ou les tailles ? Écrivez-nous.</p><a class="outline-button reveal" href="https://www.instagram.com/" target="_blank" rel="noreferrer">NOUS CONTACTER SUR INSTAGRAM ↗</a></section>
+  </main>
+  <div class="cursor-aura" aria-hidden="true"></div>
+  <button type="button" class="cart-open">PANIER (<span id="count">0</span>)</button>
+  <dialog class="cart"><h3>VOTRE COMMANDE</h3><div id="cart-items"></div>
+    <input id="c-name" placeholder="Nom et prénom"><input id="c-phone" type="tel" placeholder="Téléphone"><input id="c-city" placeholder="Wilaya et adresse">
+    <p id="cart-msg" role="status"></p><button type="button" id="send">COMMANDER SUR WHATSAPP</button><button type="button" id="cart-close">FERMER</button></dialog>
+  <footer><a class="logo footer-logo" href="#top">LUXÉRA<span>ITALIAN SELECTION</span></a><p>IMPORTÉ D'ITALIE <span class="italy-flag"><i></i><i></i><i></i></span></p><div class="footer-bottom"><span>© 2026 LUXÉRA. TOUS DROITS RÉSERVÉS.</span><a href="#top">RETOUR EN HAUT ↑</a><span>ALGÉRIE</span></div></footer>
   <script src="script.js"></script>
-</body>
-</html>
+</body></html>
