@@ -138,18 +138,16 @@ if (window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-
     button.addEventListener('pointerleave', () => { button.style.transform = ''; });
   });
 }
-
-// ===== PHOTOS : SUPPORT PNG / JPG / JPEG / WEBP + VARIANTES (ex. 1.5.png) =====
+// ===== PHOTOS : PNG / JPG / JPEG / WEBP + VARIANTES (1.1.png, 1.2.png...) =====
 const PHOTO_EXTS = ['png', 'jpg', 'jpeg', 'webp'];
 const EXTRA_SUFFIXES = ['1', '2', '3', '4', '5', '6'];
 
 function buildCandidatesForBase(baseName) {
   const clean = baseName.trim();
-  const dot = clean.lastIndexOf('.');
-  const stem = dot > 0 ? clean.slice(0, dot) : clean;
-  const preferredExt = dot > 0 ? clean.slice(dot + 1).toLowerCase() : 'png';
-  const orderedExts = [preferredExt, ...PHOTO_EXTS.filter(ext => ext !== preferredExt)];
-  return orderedExts.map(ext => `${stem}.${ext}`);
+  const match = clean.match(/^(.*)\.(png|jpe?g|webp)$/i);
+  const stem = match ? match[1] : clean;
+  const first = match ? match[2].toLowerCase() : 'png';
+  return [...new Set([first, ...PHOTO_EXTS])].map(ext => `${stem}.${ext}`);
 }
 
 function loadFirstAvailableImage(candidates, onSuccess, onFail) {
@@ -168,14 +166,13 @@ function loadFirstAvailableImage(candidates, onSuccess, onFail) {
   tryNext();
 }
 
-// Initialise la photo principale de chaque colonne (ex. data-photo="1.jpg" ou 1.png par défaut)
+// Photo principale de chaque article
 document.querySelectorAll('.product').forEach(card => {
   const id = card.dataset.id;
   const img = card.querySelector('.product-photo img');
   if (!id || !img) return;
   const explicit = (card.dataset.photo || img.getAttribute('src') || `${id}.png`).trim();
-  const candidates = buildCandidatesForBase(explicit);
-  loadFirstAvailableImage(candidates, foundSrc => {
+  loadFirstAvailableImage(buildCandidatesForBase(explicit), foundSrc => {
     if (img.getAttribute('src') !== foundSrc) img.src = foundSrc;
   });
 });
@@ -231,23 +228,17 @@ const setSize = size => {
 };
 sizeButtons.forEach(btn => btn.addEventListener('click', () => setSize(btn.dataset.size)));
 
-// Construit la liste des photos d'un produit : ex. 1.png (ou 1.jpg), 1.1.*, 1.2.*, ..., 1.5.*
+// Liste des photos d'un article : 1.png, 1.1.png, 1.2.png ... 1.6.png
 function getProductGalleryGroups(card) {
   const id = card.dataset.id;
   const cardImg = card.querySelector('.product-photo img');
   const mainName = (card.dataset.photo || cardImg?.getAttribute('src') || `${id}.png`).trim();
   const groups = [buildCandidatesForBase(mainName)];
-
   if (card.dataset.photos) {
-    card.dataset.photos
-      .split(',')
-      .map(s => s.trim())
-      .filter(Boolean)
+    card.dataset.photos.split(',').map(s => s.trim()).filter(Boolean)
       .forEach(name => groups.push(buildCandidatesForBase(name)));
   } else {
-    EXTRA_SUFFIXES.forEach(suffix => {
-      groups.push(buildCandidatesForBase(`${id}.${suffix}`));
-    });
+    EXTRA_SUFFIXES.forEach(suffix => groups.push(buildCandidatesForBase(`${id}.${suffix}`)));
   }
   return groups;
 }
@@ -264,7 +255,7 @@ document.querySelectorAll('.product-photo').forEach(link => link.addEventListene
   fMsg.textContent = '';
 
   const groups = getProductGalleryGroups(current);
-  fImg.src = groups[0][0] || `${id}.png`;
+  fImg.src = current.querySelector('.product-photo img').getAttribute('src') || `${id}.png`;
   fThumbs.innerHTML = '';
 
   groups.forEach((candidates, idx) => {
@@ -316,3 +307,25 @@ document.querySelector('#f-ok').onclick = () => {
     .then(res => { fMsg.textContent = res.success ? 'Commande validée. Merci !' : 'Erreur, réessayez.'; })
     .catch(() => { fMsg.textContent = 'Erreur, réessayez.'; });
 };
+
+// ===== MINIATURES SOUS CHAQUE ARTICLE (1, 2, 3, 4, 5, 6) =====
+const thumbStyle = document.createElement('style');
+thumbStyle.textContent = '.card-thumbs{display:flex;gap:6px;margin-top:8px;overflow-x:auto}.card-thumbs img{width:48px;height:62px;object-fit:cover;border:1px solid #444;cursor:pointer;flex:none}';
+document.head.appendChild(thumbStyle);
+
+document.querySelectorAll('.product').forEach(card => {
+  const mainImg = card.querySelector('.product-photo img');
+  if (!mainImg) return;
+  const strip = document.createElement('div');
+  strip.className = 'card-thumbs';
+  card.querySelector('.product-photo').after(strip);
+  getProductGalleryGroups(card).forEach((candidates, i) => {
+    loadFirstAvailableImage(candidates, src => {
+      const thumb = document.createElement('img');
+      thumb.src = src;
+      thumb.alt = `Photo ${i + 1}`;
+      thumb.onclick = () => { mainImg.src = src; };
+      strip.appendChild(thumb);
+    });
+  });
+});
