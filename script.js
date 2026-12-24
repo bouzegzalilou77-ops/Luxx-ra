@@ -1,4 +1,4 @@
-// Scroll reveal: lightweight, no external animation library.
+// Scroll reveal
 const revealItems = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver((entries, obs) => {
@@ -12,7 +12,7 @@ if ('IntersectionObserver' in window) {
   revealItems.forEach(item => observer.observe(item));
 } else revealItems.forEach(item => item.classList.add('visible'));
 
-// Collection category filters.
+// Filtres
 const filters = document.querySelectorAll('.filter');
 const products = document.querySelectorAll('.product');
 filters.forEach(button => button.addEventListener('click', () => {
@@ -25,7 +25,7 @@ filters.forEach(button => button.addEventListener('click', () => {
   });
 }));
 
-// Small-screen menu: opens a simple overlay panel with the existing links.
+// Menu mobile
 const menuButton = document.querySelector('.menu-toggle');
 const header = document.querySelector('.header');
 menuButton.addEventListener('click', () => {
@@ -33,13 +33,13 @@ menuButton.addEventListener('click', () => {
   if (!panel) {
     panel = document.createElement('div');
     panel.className = 'mobile-panel';
-    panel.innerHTML = '<a href="#collection">COLLECTION ↗</a><a href="#maison">LA MAISON ↗</a><a href="#selection">NOS PIÈCES ↗</a><a href="#contact">CONTACT ↗</a>';
+    panel.innerHTML = '<a href="#selection">COLLECTION ↗</a><a href="#maison">LA MAISON ↗</a><a href="#selection">NOS PIÈCES ↗</a><a href="#contact">CONTACT ↗</a>';
     header.insertAdjacentElement('afterend', panel);
     panel.querySelectorAll('a').forEach(link => link.addEventListener('click', () => panel.remove()));
   } else panel.remove();
 });
 
-// Extra editorial motion: reveal items, image parallax, and a discreet back-to-top button.
+// Animations des produits
 const motionTargets = document.querySelectorAll('.product, .editorial-photo, .editorial-copy');
 if ('IntersectionObserver' in window) {
   const motionObserver = new IntersectionObserver((entries) => {
@@ -53,8 +53,6 @@ if ('IntersectionObserver' in window) {
   motionTargets.forEach(target => motionObserver.observe(target));
 } else motionTargets.forEach(target => target.classList.add('visible'));
 
-// Staggered entrance for the collection, including products filtered back into view.
-const productGrid = document.querySelector('.product-grid');
 filters.forEach(button => button.addEventListener('click', () => {
   window.setTimeout(() => {
     products.forEach((product, index) => {
@@ -66,7 +64,7 @@ filters.forEach(button => button.addEventListener('click', () => {
   }, 30);
 }));
 
-// Gentle pointer parallax on the hero for desktop users.
+// Parallax du hero
 const hero = document.querySelector('.hero');
 const heroImage = document.querySelector('.hero-image');
 if (hero && heroImage && window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -74,14 +72,12 @@ if (hero && heroImage && window.matchMedia('(pointer:fine)').matches && !window.
     const bounds = hero.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width - .5;
     const y = (event.clientY - bounds.top) / bounds.height - .5;
-    heroImage.style.setProperty('--pointer-x', `${x * 12}px`);
-    heroImage.style.setProperty('--pointer-y', `${y * 9}px`);
     heroImage.style.transform = `scale(1.06) translate3d(${x * -12}px, ${y * -9}px, 0)`;
   });
   hero.addEventListener('pointerleave', () => { heroImage.style.transform = ''; });
 }
 
-// A small return-to-top control appears after the first screen.
+// Bouton retour en haut
 const backTop = document.createElement('button');
 backTop.className = 'back-top';
 backTop.type = 'button';
@@ -91,7 +87,6 @@ document.body.appendChild(backTop);
 window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 650), { passive: true });
 backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-// Close the mobile navigation with Escape and keep its state accessible.
 menuButton?.setAttribute('aria-expanded', 'false');
 menuButton?.addEventListener('click', () => {
   window.setTimeout(() => menuButton.setAttribute('aria-expanded', String(!!document.querySelector('.mobile-panel'))), 0);
@@ -103,8 +98,7 @@ document.addEventListener('keydown', event => {
   }
 });
 
-
-// Immersive details: scroll progress, pointer light, magnetic CTAs and gentle product tilt.
+// Barre de progression, lumière curseur, effets desktop
 const progressBar = document.querySelector('.scroll-progress span');
 const updateProgress = () => {
   const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -144,7 +138,6 @@ if (window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-
   });
 }
 
-// Re-trigger product entrances when users change collection filters.
 filters.forEach(button => button.addEventListener('click', () => {
   products.forEach((product, index) => {
     if (!product.classList.contains('hidden')) {
@@ -154,8 +147,8 @@ filters.forEach(button => button.addEventListener('click', () => {
 }));
 
 // ===== COMMANDE =====
-// Mettez votre numéro WhatsApp : 213 puis le numéro sans le premier 0
-const WHATSAPP = '';
+const WHATSAPP = '213780248016';
+const WEB3FORMS_KEY = '5159f1ea-f52a-415a-ad73-16c642e06603';
 
 // Photos : 1.png (principale), puis 1.1.png, 1.2.png, 1.3.png
 document.querySelectorAll('.thumbs').forEach(box => {
@@ -173,6 +166,7 @@ document.querySelectorAll('.thumbs').forEach(box => {
   });
 });
 
+// Panier
 const cart = [];
 const dialog = document.querySelector('.cart');
 const msg = document.querySelector('#cart-msg');
@@ -195,7 +189,7 @@ document.querySelectorAll('.add').forEach(button => button.addEventListener('cli
   const card = button.closest('.product');
   const size = card.querySelector('select').value;
   if (!size) { button.textContent = 'CHOISISSEZ LA TAILLE'; return; }
-  cart.push({ name: card.querySelector('h3').textContent, size });
+  cart.push({ name: 'Article ' + card.querySelector('.product-number').textContent.trim(), size });
   button.textContent = 'AJOUTÉ ✓';
   drawCart();
 }));
@@ -204,8 +198,41 @@ document.querySelector('#cart-close').onclick = () => dialog.close();
 document.querySelector('#send').onclick = () => {
   const [name, phone, city] = ['#c-name', '#c-phone', '#c-city'].map(s => document.querySelector(s).value.trim());
   if (!cart.length || !name || !phone || !city) { msg.textContent = 'Ajoutez un article et remplissez les trois champs.'; return; }
-  if (!WHATSAPP) { msg.textContent = 'Commande non envoyée : le numéro WhatsApp de la boutique n’est pas encore ajouté.'; return; }
   const text = `Bonjour LUXÉRA, je commande :\n${cart.map(c => `- ${c.name}, taille ${c.size}`).join('\n')}\nNom : ${name}\nTéléphone : ${phone}\nAdresse : ${city}`;
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
 };
 drawCart();
+
+// ===== FICHE PRODUIT (ouvre au clic) + REÇU PAR EMAIL =====
+const fiche = document.querySelector('.fiche');
+let current = null;
+document.querySelectorAll('.product-photo').forEach(link => link.addEventListener('click', e => {
+  e.preventDefault();
+  current = link.closest('.product');
+  document.querySelector('#f-img').src = current.querySelector('.product-photo img').src;
+  document.querySelector('#f-size').innerHTML = current.querySelector('select').innerHTML;
+  document.querySelector('#f-msg').textContent = '';
+  fiche.showModal();
+}));
+document.querySelector('#f-close').onclick = () => fiche.close();
+document.querySelector('#f-ok').onclick = () => {
+  const v = id => document.querySelector(id).value.trim();
+  const data = {
+    produit: current.querySelector('.product-number').textContent.trim(),
+    nom: v('#f-name'),
+    prenom: v('#f-first'),
+    wilaya: v('#f-wilaya'),
+    taille: v('#f-size'),
+    telephone: v('#f-phone')
+  };
+  if (Object.values(data).some(x => !x)) { document.querySelector('#f-msg').textContent = 'Remplissez tous les champs et choisissez la taille.'; return; }
+  document.querySelector('#f-msg').textContent = 'Envoi en cours...';
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: 'Nouvelle commande LUXÉRA', ...data })
+  })
+    .then(r => r.json())
+    .then(res => { document.querySelector('#f-msg').textContent = res.success ? 'Commande validée. Merci !' : 'Erreur, réessayez.'; })
+    .catch(() => { document.querySelector('#f-msg').textContent = 'Erreur, réessayez.'; });
+};
