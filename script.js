@@ -145,7 +145,8 @@ const EXTRA_SUFFIXES = ['1', '2', '3', '4', '5', '6'];
 function buildCandidatesForBase(baseName) {
   const clean = baseName.trim();
   const match = clean.match(/^(.*)\.(png|jpe?g|webp)$/i);
-  const stem = match ? match[1] : clean;
+  const base = match ? match[1] : clean;
+  const stem = base.startsWith('images/') ? base : `images/${base}`;
   const first = match ? match[2].toLowerCase() : 'png';
   return [...new Set([first, ...PHOTO_EXTS])].map(ext => `${stem}.${ext}`);
 }
