@@ -139,6 +139,47 @@ if (window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-
   });
 }
 
+// ===== PHOTOS : SUPPORT PNG / JPG / JPEG / WEBP + VARIANTES (ex. 1.5.png) =====
+const PHOTO_EXTS = ['png', 'jpg', 'jpeg', 'webp'];
+const EXTRA_SUFFIXES = ['1', '2', '3', '4', '5', '6'];
+
+function buildCandidatesForBase(baseName) {
+  const clean = baseName.trim();
+  const dot = clean.lastIndexOf('.');
+  const stem = dot > 0 ? clean.slice(0, dot) : clean;
+  const preferredExt = dot > 0 ? clean.slice(dot + 1).toLowerCase() : 'png';
+  const orderedExts = [preferredExt, ...PHOTO_EXTS.filter(ext => ext !== preferredExt)];
+  return orderedExts.map(ext => `${stem}.${ext}`);
+}
+
+function loadFirstAvailableImage(candidates, onSuccess, onFail) {
+  let index = 0;
+  const tryNext = () => {
+    if (index >= candidates.length) {
+      onFail?.();
+      return;
+    }
+    const src = candidates[index++];
+    const probe = new Image();
+    probe.onload = () => onSuccess(src, probe);
+    probe.onerror = tryNext;
+    probe.src = src;
+  };
+  tryNext();
+}
+
+// Initialise la photo principale de chaque colonne (ex. data-photo="1.jpg" ou 1.png par défaut)
+document.querySelectorAll('.product').forEach(card => {
+  const id = card.dataset.id;
+  const img = card.querySelector('.product-photo img');
+  if (!id || !img) return;
+  const explicit = (card.dataset.photo || img.getAttribute('src') || `${id}.png`).trim();
+  const candidates = buildCandidatesForBase(explicit);
+  loadFirstAvailableImage(candidates, foundSrc => {
+    if (img.getAttribute('src') !== foundSrc) img.src = foundSrc;
+  });
+});
+
 // Prix depuis data-price
 document.querySelectorAll('.product').forEach(card => {
   const priceEl = card.querySelector('.product-price');
@@ -185,13 +226,31 @@ let selectedSize = '';
 
 const setSize = size => {
   selectedSize = size;
-  fSize.value = size;
+  if (fSize) fSize.value = size;
   sizeButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.size === size));
 };
 sizeButtons.forEach(btn => btn.addEventListener('click', () => setSize(btn.dataset.size)));
 
-// Noms des photos d'un produit : 1.png, 1.1.png, 1.2.png
-const photoNames = id => [`${id}.png`, `${id}.1.png`, `${id}.2.png`];
+// Construit la liste des photos d'un produit : ex. 1.png (ou 1.jpg), 1.1.*, 1.2.*, ..., 1.5.*
+function getProductGalleryGroups(card) {
+  const id = card.dataset.id;
+  const cardImg = card.querySelector('.product-photo img');
+  const mainName = (card.dataset.photo || cardImg?.getAttribute('src') || `${id}.png`).trim();
+  const groups = [buildCandidatesForBase(mainName)];
+
+  if (card.dataset.photos) {
+    card.dataset.photos
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean)
+      .forEach(name => groups.push(buildCandidatesForBase(name)));
+  } else {
+    EXTRA_SUFFIXES.forEach(suffix => {
+      groups.push(buildCandidatesForBase(`${id}.${suffix}`));
+    });
+  }
+  return groups;
+}
 
 // Ouvre la fiche au clic sur la photo
 document.querySelectorAll('.product-photo').forEach(link => link.addEventListener('click', e => {
@@ -199,26 +258,39 @@ document.querySelectorAll('.product-photo').forEach(link => link.addEventListene
   current = link.closest('.product');
   const id = current.dataset.id;
   const price = (current.dataset.price || 'SUR DEMANDE').trim();
-  fTitle.textContent = current.querySelector('.product-number').textContent.trim();
-  fPrice.textContent = price;
+  if (fTitle) fTitle.textContent = current.querySelector('.product-number').textContent.trim();
+  if (fPrice) fPrice.textContent = price;
   fZoom.classList.remove('zoomed');
   fMsg.textContent = '';
-  fImg.src = `${id}.png`;
+
+  const groups = getProductGalleryGroups(current);
+  fImg.src = groups[0][0] || `${id}.png`;
   fThumbs.innerHTML = '';
-  photoNames(id).forEach(name => {
-    const t = new Image();
-    t.onload = () => fThumbs.appendChild(t);
-    t.onclick = () => { fImg.src = name; fZoom.classList.remove('zoomed'); };
-    t.src = name;
+
+  groups.forEach((candidates, idx) => {
+    loadFirstAvailableImage(candidates, foundSrc => {
+      if (idx === 0) fImg.src = foundSrc;
+      const thumb = document.createElement('img');
+      thumb.src = foundSrc;
+      thumb.alt = `Aperçu ${idx + 1}`;
+      thumb.onclick = () => {
+        fImg.src = foundSrc;
+        fZoom.classList.remove('zoomed');
+      };
+      fThumbs.appendChild(thumb);
+    });
   });
+
   const cardSelect = current.querySelector('select');
-  fSize.innerHTML = cardSelect.innerHTML;
-  setSize(cardSelect.value || '');
+  if (fSize && cardSelect) {
+    fSize.innerHTML = cardSelect.innerHTML;
+    setSize(cardSelect.value || '');
+  }
   fiche.showModal();
 }));
 
-document.querySelector('#f-close').onclick = () => fiche.close();
-document.querySelector('#f-close-top').onclick = () => fiche.close();
+document.querySelector('#f-close')?.addEventListener('click', () => fiche.close());
+document.querySelector('#f-close-top')?.addEventListener('click', () => fiche.close());
 fZoom.onclick = () => fZoom.classList.toggle('zoomed');
 
 // Valide la commande et envoie l'email
@@ -230,7 +302,7 @@ document.querySelector('#f-ok').onclick = () => {
     nom: v('#f-name'),
     prenom: v('#f-first'),
     wilaya: v('#f-wilaya'),
-    taille: selectedSize || fSize.value,
+    taille: selectedSize || fSize?.value || '',
     telephone: v('#f-phone')
   };
   if (Object.values(data).some(x => !x)) { fMsg.textContent = 'Remplissez tous les champs et choisissez la taille.'; return; }
