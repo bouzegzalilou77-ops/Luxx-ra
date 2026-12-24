@@ -1,4 +1,4 @@
-// Scroll reveal
+// Apparition au scroll
 const revealItems = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver((entries, obs) => {
@@ -98,7 +98,7 @@ document.addEventListener('keydown', event => {
   }
 });
 
-// Barre de progression, lumière curseur, effets desktop
+// Barre de progression
 const progressBar = document.querySelector('.scroll-progress span');
 const updateProgress = () => {
   const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -108,6 +108,7 @@ const updateProgress = () => {
 window.addEventListener('scroll', updateProgress, { passive: true });
 updateProgress();
 
+// Effets desktop
 const aura = document.querySelector('.cursor-aura');
 if (aura && window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   window.addEventListener('pointermove', event => {
@@ -138,85 +139,45 @@ if (window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-
   });
 }
 
-filters.forEach(button => button.addEventListener('click', () => {
-  products.forEach((product, index) => {
-    if (!product.classList.contains('hidden')) {
-      product.style.transitionDelay = `${Math.min(index * 90, 450)}ms`;
-    }
-  });
-}));
-
 // ===== COMMANDE =====
-const WHATSAPP = '213780248016';
 const WEB3FORMS_KEY = '5159f1ea-f52a-415a-ad73-16c642e06603';
 
-// Photos : 1.png (principale), puis 1.1.png, 1.2.png, 1.3.png
-document.querySelectorAll('.thumbs').forEach(box => {
-  const id = box.dataset.id;
-  const main = box.closest('.product').querySelector('.product-photo img');
-  main.addEventListener('error', () => { main.style.visibility = 'hidden'; });
-  if (main.complete && !main.naturalWidth) main.style.visibility = 'hidden';
-  [`${id}.png`, `${id}.1.png`, `${id}.2.png`, `${id}.3.png`].forEach((name, i) => {
-    const t = new Image();
-    t.alt = `Photo ${i + 1}`;
-    t.style.order = i;
-    t.onload = () => box.appendChild(t);
-    t.onclick = () => { main.src = name; main.style.visibility = ''; };
-    t.src = name;
-  });
-});
-
-// Panier
-const cart = [];
-const dialog = document.querySelector('.cart');
-const msg = document.querySelector('#cart-msg');
-function drawCart() {
-  document.querySelector('#count').textContent = cart.length;
-  const list = document.querySelector('#cart-items');
-  list.textContent = cart.length ? '' : 'Votre panier est vide.';
-  cart.forEach((item, i) => {
-    const line = document.createElement('div');
-    line.className = 'cart-line';
-    line.textContent = `${item.name} — taille ${item.size}`;
-    const del = document.createElement('button');
-    del.textContent = 'RETIRER';
-    del.onclick = () => { cart.splice(i, 1); drawCart(); };
-    line.appendChild(del);
-    list.appendChild(line);
-  });
-}
-document.querySelectorAll('.add').forEach(button => button.addEventListener('click', () => {
-  const card = button.closest('.product');
-  const size = card.querySelector('select').value;
-  if (!size) { button.textContent = 'CHOISISSEZ LA TAILLE'; return; }
-  cart.push({ name: 'Article ' + card.querySelector('.product-number').textContent.trim(), size });
-  button.textContent = 'AJOUTÉ ✓';
-  drawCart();
-}));
-document.querySelector('.cart-open').onclick = () => { msg.textContent = ''; dialog.showModal(); };
-document.querySelector('#cart-close').onclick = () => dialog.close();
-document.querySelector('#send').onclick = () => {
-  const [name, phone, city] = ['#c-name', '#c-phone', '#c-city'].map(s => document.querySelector(s).value.trim());
-  if (!cart.length || !name || !phone || !city) { msg.textContent = 'Ajoutez un article et remplissez les trois champs.'; return; }
-  const text = `Bonjour LUXÉRA, je commande :\n${cart.map(c => `- ${c.name}, taille ${c.size}`).join('\n')}\nNom : ${name}\nTéléphone : ${phone}\nAdresse : ${city}`;
-  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-};
-drawCart();
-
-// ===== FICHE PRODUIT (ouvre au clic) + REÇU PAR EMAIL =====
 const fiche = document.querySelector('.fiche');
+const fImg = document.querySelector('#f-img');
+const fZoom = document.querySelector('#f-zoom');
+const fThumbs = document.querySelector('#f-thumbs');
+const fSize = document.querySelector('#f-size');
+const fMsg = document.querySelector('#f-msg');
 let current = null;
+
+// Noms des photos d'un produit : 1.png, 1.1.png, 1.2.png
+const photoNames = id => [`${id}.png`, `${id}.1.png`, `${id}.2.png`];
+
+// Ouvre la fiche au clic sur la photo
 document.querySelectorAll('.product-photo').forEach(link => link.addEventListener('click', e => {
   e.preventDefault();
   current = link.closest('.product');
-  document.querySelector('#f-img').src = current.querySelector('.product-photo img').src;
-  document.querySelector('#f-size').innerHTML = current.querySelector('select').innerHTML;
-  document.querySelector('#f-msg').textContent = '';
+  const id = current.dataset.id;
+  fZoom.classList.remove('zoomed');
+  fMsg.textContent = '';
+  fImg.src = `${id}.png`;
+  fThumbs.innerHTML = '';
+  photoNames(id).forEach(name => {
+    const t = new Image();
+    t.onload = () => fThumbs.appendChild(t);
+    t.onclick = () => { fImg.src = name; fZoom.classList.remove('zoomed'); };
+    t.src = name;
+  });
+  fSize.innerHTML = current.querySelector('select').innerHTML;
   fiche.showModal();
 }));
+
 document.querySelector('#f-close').onclick = () => fiche.close();
+fZoom.onclick = () => fZoom.classList.toggle('zoomed');
+
+// Valide la commande et envoie l'email
 document.querySelector('#f-ok').onclick = () => {
-  const v = id => document.querySelector(id).value.trim();
+  const v = sel => document.querySelector(sel).value.trim();
   const data = {
     produit: current.querySelector('.product-number').textContent.trim(),
     nom: v('#f-name'),
@@ -225,14 +186,14 @@ document.querySelector('#f-ok').onclick = () => {
     taille: v('#f-size'),
     telephone: v('#f-phone')
   };
-  if (Object.values(data).some(x => !x)) { document.querySelector('#f-msg').textContent = 'Remplissez tous les champs et choisissez la taille.'; return; }
-  document.querySelector('#f-msg').textContent = 'Envoi en cours...';
+  if (Object.values(data).some(x => !x)) { fMsg.textContent = 'Remplissez tous les champs et choisissez la taille.'; return; }
+  fMsg.textContent = 'Envoi en cours...';
   fetch('https://api.web3forms.com/submit', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: 'Nouvelle commande LUXÉRA', ...data })
   })
     .then(r => r.json())
-    .then(res => { document.querySelector('#f-msg').textContent = res.success ? 'Commande validée. Merci !' : 'Erreur, réessayez.'; })
-    .catch(() => { document.querySelector('#f-msg').textContent = 'Erreur, réessayez.'; });
+    .then(res => { fMsg.textContent = res.success ? 'Commande validée. Merci !' : 'Erreur, réessayez.'; })
+    .catch(() => { fMsg.textContent = 'Erreur, réessayez.'; });
 };
