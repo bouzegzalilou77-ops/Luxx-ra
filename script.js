@@ -138,7 +138,8 @@ if (window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-
     button.addEventListener('pointerleave', () => { button.style.transform = ''; });
   });
 }
-// ===== PHOTOS : PNG / JPG / JPEG / WEBP + VARIANTES (1.1.png, 1.2.png...) =====
+
+// ===== PHOTOS : racine ET dossier images, png / jpg / jpeg / webp =====
 const PHOTO_EXTS = ['png', 'jpg', 'jpeg', 'webp'];
 const EXTRA_SUFFIXES = ['1', '2', '3', '4', '5', '6'];
 
@@ -229,7 +230,7 @@ const setSize = size => {
 };
 sizeButtons.forEach(btn => btn.addEventListener('click', () => setSize(btn.dataset.size)));
 
-// Liste des photos d'un article : 1.png, 1.1.png, 1.2.png ... 1.6.png
+// Photos d'un article : 1.png, 1.1.png, 1.2.png ... 1.6.png
 function getProductGalleryGroups(card) {
   const id = card.dataset.id;
   const cardImg = card.querySelector('.product-photo img');
@@ -309,7 +310,7 @@ document.querySelector('#f-ok').onclick = () => {
     .catch(() => { fMsg.textContent = 'Erreur, réessayez.'; });
 };
 
-// ===== MINIATURES SOUS CHAQUE ARTICLE (1, 2, 3, 4, 5, 6) =====
+// ===== MINIATURES SOUS CHAQUE ARTICLE =====
 const thumbStyle = document.createElement('style');
 thumbStyle.textContent = '.card-thumbs{display:flex;gap:6px;margin-top:8px;overflow-x:auto}.card-thumbs img{width:48px;height:62px;object-fit:cover;border:1px solid #444;cursor:pointer;flex:none}';
 document.head.appendChild(thumbStyle);
